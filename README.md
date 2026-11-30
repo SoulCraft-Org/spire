@@ -2,7 +2,7 @@
 
 > Edge Reactor building for **SoulCraft**: Cloudflare Workers, Pages, D1, R2, and KV deployment workflows with strict `$0` overage guards (`Apache-2.0`).
 
-[![Play SoulCraft Demo](https://img.shields.io/badge/Live_Demo-SoulCraft_Sandbox-0D1330?style=for-the-badge)](https://soulcraft-sandbox.paul-foley-account.workers.dev)
+[![SoulCraft Shop](https://img.shields.io/badge/Game-SoulCraft-0D1330?style=for-the-badge)](https://soulcraft.computer/)
 [![Apache 2.0 License](https://img.shields.io/badge/License-Apache_2.0-836412?style=for-the-badge)](LICENSE)
 
 ```mermaid
@@ -32,7 +32,7 @@ flowchart LR
 
 ## SoulCraft Ecosystem (Open-Source Buildings -> Game)
 
-**Spire** is one of the open-source building repositories that power [**SoulCraft**](https://soulcraft-sandbox.paul-foley-account.workers.dev) (`soulcraft.computer`):
+**Spire** is one of the open-source building repositories that power [**SoulCraft**](https://soulcraft.computer/):
 
 | Building | Open-Source Repo | Role |
 | --- | --- | --- |
@@ -43,4 +43,4 @@ flowchart LR
 | **Pylon** | [SoulCraft-Org/pylon](https://github.com/SoulCraft-Org/pylon) | Open-weight compute catalog and `$0` spend stops |
 | **Aurelius** | [SoulCraft-Org/aurelius](https://github.com/SoulCraft-Org/aurelius) | Guided advisor and upcoming orchestrator harness |
 
-Play the instant synthetic browser preview at [`https://soulcraft-sandbox.paul-foley-account.workers.dev`](https://soulcraft-sandbox.paul-foley-account.workers.dev) or follow [SoulCraft Install](https://soulcraft.computer/shop/) for the local macOS game installer (`$99` one-time).
+Explore the open-source ecosystem at [SoulCraft](https://soulcraft.computer/) and pick up the local macOS installer at [SoulCraft Shop](https://soulcraft.computer/shop/) (`$99` one-time).
