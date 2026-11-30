@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci-ok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify docs, skill frontmatter, and zero disallowed dashes
+        run: |
+          test -s README.md && test -s LICENSE && test -s AGENTS.md && test -s CLAUDE.md && test -s SECURITY.md
+          python3 - <<'PY'
+          import re, subprocess, sys
+          for f in subprocess.check_output(['git', 'ls-files', '-z', '*.md'], text=False).split(b'\0'):
+              if not f:
+                  continue
+              path = f.decode()
+              txt = open(path, encoding='utf-8').read()
+              if '\u2014' in txt or ' \u2013 ' in txt:
+                  print(f'FAIL: disallowed dash in {path}', file=sys.stderr)
+                  sys.exit(1)
+              if path.endswith('SKILL.md'):
+                  m = re.match(r'^---\n(.*?)\n---\n', txt, re.S)
+                  if not m or 'name:' not in m.group(1) or 'description:' not in m.group(1):
+                      print(f'FAIL: missing SKILL.md frontmatter in {path}', file=sys.stderr)
+                      sys.exit(1)
+          print('Spire docs & skills verification: PASS')
+          PY
